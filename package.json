@@ -47,11 +47,11 @@
     "tsc:go": "tsc && tsc -p tsconfig.tools.json"
   },
   "devDependencies": {
-    "@pob/eslint-config": "68.6.0",
-    "@pob/root": "28.9.0",
+    "@pob/eslint-config": "68.7.0",
+    "@pob/root": "28.10.0",
     "@typescript/native": "npm:typescript@7.0.2",
-    "eslint": "10.15.0",
-    "tsrs": "0.25.0-ts7.1.0-beta",
+    "eslint": "10.16.0",
+    "tsrs": "7.1.0-beta.tsrs8",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "commitlint": {
