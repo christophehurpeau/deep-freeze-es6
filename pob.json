@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/@pob/root/pob.schema.json",
+  "project": {
+    "type": "lib",
+    "packageManager": "pnpm",
+    "ci": true
+  },
+  "lib": {
+    "documentation": false,
+    "testing": {
+      "codecov": true,
+      "runner": "node"
+    },
+    "e2e": false
+  },
+  "renovate": {
+    "enable": true
+  },
+  "build": {
+    "typescript": "check-only"
+  }
+}
