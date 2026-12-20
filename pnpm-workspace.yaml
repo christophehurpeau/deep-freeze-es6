@@ -16,3 +16,5 @@ minimumReleaseAgeExclude:
   - nightingale-types
 nodeLinker: hoisted
 savePrefix: ^
+trustPolicy: no-downgrade
+trustPolicyExcludePrune: true
