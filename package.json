@@ -52,7 +52,7 @@
     "@pob/root": "29.5.0",
     "@typescript/native": "npm:typescript@7.0.2",
     "eslint": "10.17.0",
-    "tsrs": "7.1.0-rc.5",
+    "tsrs": "7.1.0",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "commitlint": {
