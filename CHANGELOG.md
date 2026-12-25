@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.0.0](https://github.com/christophehurpeau/deep-freeze-es6/compare/v6.0.0...v7.0.0) (2026-12-25)
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** drop Node 22, engines.node is now ^24.24.0 || >=26.15.0
+
+### Miscellaneous Chores
+
+* **deps:** update @pob/root to 30.0.0 ([#269](https://github.com/christophehurpeau/deep-freeze-es6/issues/269))
+
 ## [6.0.0](https://github.com/christophehurpeau/deep-freeze-es6/compare/v5.0.0...v6.0.0) (2026-12-25)
 
 ### ⚠ BREAKING CHANGES
