@@ -46,6 +46,17 @@
       }
     },
     {
+      "label": "clean",
+      "problemMatcher": [],
+      "type": "npm",
+      "script": "clean",
+      "presentation": {
+        "panel": "dedicated",
+        "clear": true,
+        "isBackground": false
+      }
+    },
+    {
       "label": "clean:build",
       "problemMatcher": [],
       "type": "npm",
@@ -209,6 +220,18 @@
         "clear": true,
         "isBackground": false
       }
+    },
+    {
+      "label": "watch",
+      "problemMatcher": [],
+      "type": "npm",
+      "script": "watch",
+      "presentation": {
+        "panel": "dedicated",
+        "clear": true,
+        "isBackground": false
+      },
+      "isBackground": true
     }
   ]
 }
