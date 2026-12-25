@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.0.0](https://github.com/christophehurpeau/deep-freeze-es6/compare/v5.0.0...v6.0.0) (2026-12-25)
+
+### ⚠ BREAKING CHANGES
+
+* types are ESM declarations (named `deepFreeze` and default export). `import * as deepFreeze` then calling the namespace, and a callable `require("deep-freeze-es6")`, no longer typecheck: use `import { deepFreeze }` or `import deepFreeze`, and `const { deepFreeze } = require("deep-freeze-es6")`. Files move from `lib/` to `dist/`; exports resolve through the `node` (import and require, now a real CommonJS build) and `browser` (import) conditions, with no `default` fallback. The global `deepFreeze` namespace declaration is removed. Minimum Node is unchanged.
+
+### Features
+
+* rewrite in typescript ([#268](https://github.com/christophehurpeau/deep-freeze-es6/issues/268))
+
+### Bug Fixes
+
+* **deps:** refresh es-toolkit ([#266](https://github.com/christophehurpeau/deep-freeze-es6/issues/266))
+* **deps:** update cross-spawn and minimatch ([#254](https://github.com/christophehurpeau/deep-freeze-es6/issues/254))
+* update handlebars and brace-expansion in lockfile ([#243](https://github.com/christophehurpeau/deep-freeze-es6/issues/243))
+
 ## [5.0.0](https://github.com/christophehurpeau/deep-freeze-es6/compare/v4.0.1...v5.0.0) (2025-09-11)
 
 ### ⚠ BREAKING CHANGES
