@@ -2,7 +2,7 @@
 {
   "extends": [
     "@pob/root/tsconfigs/strict.json",
-    "@pob/root/tsconfigs/targets/node-24.json"
+    "@pob/root/tsconfigs/targets/node-26.json"
   ],
   "files": [],
   "include": [

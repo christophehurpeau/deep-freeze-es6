@@ -22,8 +22,7 @@
     "envs": [
       {
         "target": "node",
-        "version": "22",
-        "formats": ["es", "cjs"]
+        "version": "24"
       },
       {
         "target": "browser"
