@@ -3,5 +3,10 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "printWidth": 80,
   "sortPackageJson": { "sortScripts": true },
-  "ignorePatterns": ["/generated-docs", "/dist", "CHANGELOG.md"],
+  "ignorePatterns": [
+    "/generated-docs",
+    "/dist",
+    "**/.claude/worktrees/",
+    "CHANGELOG.md",
+  ],
 }
