@@ -7,6 +7,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+/dist
+
 # IDE
 /.settings
 /.project
@@ -20,6 +22,9 @@ yarn-error.log*
 
 # default coverage directory
 /coverage
+
+# Typescript
+*.tsbuildinfo
 
 #*
 *$
