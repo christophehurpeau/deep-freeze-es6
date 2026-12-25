@@ -16,40 +16,51 @@
   "author": "Christophe Hurpeau <christophe@hurpeau.com> (http://christophe.hurpeau.com/)",
   "repository": "https://github.com/christophehurpeau/deep-freeze-es6.git",
   "files": [
-    "lib",
+    "src",
+    "dist",
     "!**/*.test.*"
   ],
   "type": "module",
   "sideEffects": false,
-  "main": "./lib/index.js",
-  "types": "./lib/index.d.ts",
+  "main": "./dist/index-node22.mjs",
+  "module": "./dist/index-browser.es.js",
+  "browser": "./dist/index-browser.es.js",
+  "types": "./dist/definitions/index.d.ts",
   "exports": {
+    "./package.json": "./package.json",
     ".": {
-      "types": "./lib/index.d.ts",
-      "default": "./lib/index.js"
-    },
-    "./package.json": "./package.json"
+      "types": "./dist/definitions/index.d.ts",
+      "node": {
+        "import": "./dist/index-node22.mjs",
+        "require": "./dist/index-node22.cjs"
+      },
+      "browser": {
+        "import": "./dist/index-browser.es.js"
+      }
+    }
   },
   "scripts": {
-    "build": "pnpm run build:definitions",
+    "build": "pnpm run clean:build && rollup --config rollup.config.mjs && pnpm run build:definitions",
     "build:definitions": "tsrs -p tsconfig.json",
+    "clean:build": "pob-esbuild-clean-out dist",
     "format": "oxfmt",
     "format:check": "oxfmt --check .",
-    "lint": "pnpm run format && pnpm run lint:oxlint && pnpm run lint:eslint",
+    "lint": "pnpm run format && pnpm run lint:oxlint && tsrs && pnpm run lint:eslint",
     "lint:eslint": "eslint --quiet .",
     "lint:oxlint": "oxlint --quiet",
     "prepare": "pob-root-postinstall",
-    "test": "TZ=UTC node --test 'lib/**/*.test.js'",
-    "test-typings": "tsc -p typings/tsconfig.json",
-    "test:coverage": "TZ=UTC node --test --experimental-test-coverage --test-coverage-include=\"lib/**/*.js\" 'lib/**/*.test.js'",
-    "test:coverage:generate": "mkdir -p generated-docs && TZ=UTC node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=generated-docs/coverage.lcov --test-coverage-include=\"lib/**/*.js\" 'lib/**/*.test.js'",
-    "test:watch": "TZ=UTC node --test 'lib/**/*.test.js'",
+    "test": "TZ=UTC node --test 'src/**/*.test.ts'",
+    "test:coverage": "TZ=UTC node --test --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" 'src/**/*.test.ts'",
+    "test:coverage:generate": "mkdir -p generated-docs && TZ=UTC node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=generated-docs/coverage.lcov --test-coverage-include=\"src/**/*.ts\" 'src/**/*.test.ts'",
+    "test:watch": "TZ=UTC node --test 'src/**/*.test.ts'",
     "tsc": "tsrs && tsrs -p tsconfig.tools.json",
     "tsc:go": "tsc && tsc -p tsconfig.tools.json"
   },
   "devDependencies": {
     "@pob/eslint-config": "68.11.0",
+    "@pob/rollup-esbuild": "12.4.0",
     "@pob/root": "29.7.0",
+    "@types/node": "24.19.5",
     "@typescript/native": "npm:typescript@7.1.2",
     "eslint": "10.17.0",
     "tsrs": "7.1.0",
@@ -58,6 +69,15 @@
   "commitlint": {
     "extends": [
       "@pob/root/commitlint-config"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      "defaults",
+      "> 0.2%",
+      "not ie < 12",
+      "not safari < 10",
+      "not ios_saf < 10"
     ]
   },
   "devEngines": {

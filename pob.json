@@ -17,6 +17,18 @@
     "enable": true
   },
   "build": {
-    "typescript": "check-only"
+    "bundler": "rollup-esbuild",
+    "entries": ["index"],
+    "envs": [
+      {
+        "target": "node",
+        "version": "22",
+        "formats": ["es", "cjs"]
+      },
+      {
+        "target": "browser"
+      }
+    ],
+    "typescript": true
   }
 }

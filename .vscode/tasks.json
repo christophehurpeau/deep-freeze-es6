@@ -46,6 +46,17 @@
       }
     },
     {
+      "label": "clean:build",
+      "problemMatcher": [],
+      "type": "npm",
+      "script": "clean:build",
+      "presentation": {
+        "panel": "dedicated",
+        "clear": true,
+        "isBackground": false
+      }
+    },
+    {
       "label": "format",
       "problemMatcher": [],
       "type": "npm",
@@ -116,19 +127,6 @@
       "problemMatcher": [],
       "type": "npm",
       "script": "test",
-      "group": "test",
-      "presentation": {
-        "panel": "dedicated",
-        "group": "test",
-        "clear": true,
-        "isBackground": false
-      }
-    },
-    {
-      "label": "test-typings",
-      "problemMatcher": [],
-      "type": "npm",
-      "script": "test-typings",
       "group": "test",
       "presentation": {
         "panel": "dedicated",

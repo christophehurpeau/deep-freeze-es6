@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { deepFreeze } from "./index.js";
+import deepFreezeDefault, { deepFreeze } from "./index.ts";
 
 const nullishValues = [null, undefined];
 
 nullishValues.forEach((nullishValue) => {
-  test(`unexpected non object: ${nullishValue}`, () => {
+  test(`unexpected non object: ${String(nullishValue)}`, () => {
     assert.throws(
       () => {
         deepFreeze(nullishValue);
@@ -14,19 +14,19 @@ nullishValues.forEach((nullishValue) => {
     );
   });
 
-  test(`can freeze Map with ${nullishValue} key`, () => {
+  test(`can freeze Map with ${String(nullishValue)} key`, () => {
     deepFreeze({
       map: new Map([[nullishValue, 1]]),
     });
   });
 
-  test(`can freeze Map with ${nullishValue} value`, () => {
+  test(`can freeze Map with ${String(nullishValue)} value`, () => {
     deepFreeze({
       map: new Map([[1, nullishValue]]),
     });
   });
 
-  test(`can freeze Set with ${nullishValue} value`, () => {
+  test(`can freeze Set with ${String(nullishValue)} value`, () => {
     deepFreeze({
       set: new Set([nullishValue]),
     });
@@ -55,7 +55,7 @@ test("freeze Map keys", () => {
   });
   assert.throws(
     () => {
-      key.y = 2;
+      (key as Record<string, unknown>).y = 2;
     },
     { message: "Cannot add property y, object is not extensible" },
   );
@@ -68,7 +68,7 @@ test("freeze Map values", () => {
   });
   assert.throws(
     () => {
-      value.y = 2;
+      (value as Record<string, unknown>).y = 2;
     },
     { message: "Cannot add property y, object is not extensible" },
   );
@@ -81,7 +81,7 @@ test("freeze nested Map", () => {
   });
   assert.throws(
     () => {
-      nestedValue.y = 2;
+      (nestedValue as Record<string, unknown>).y = 2;
     },
     { message: "Cannot add property y, object is not extensible" },
   );
@@ -106,7 +106,7 @@ test("freeze Set values", () => {
   });
   assert.throws(
     () => {
-      value.y = 2;
+      (value as Record<string, unknown>).y = 2;
     },
     { message: "Cannot add property y, object is not extensible" },
   );
@@ -119,7 +119,7 @@ test("freeze nested Set", () => {
   });
   assert.throws(
     () => {
-      nestedSetValue.y = 2;
+      (nestedSetValue as Record<string, unknown>).y = 2;
     },
     { message: "Cannot add property y, object is not extensible" },
   );
@@ -158,9 +158,26 @@ test("freeze function", () => {
 
   assert.throws(
     () => {
-      // @ts-ignore
-      obj.fn.something = "";
+      (obj.fn as unknown as Record<string, unknown>).something = "";
     },
     { message: "Cannot add property something, object is not extensible" },
   );
+});
+
+test("default export is deepFreeze", () => {
+  assert.equal(deepFreezeDefault, deepFreeze);
+});
+
+test("types: returns the type of its argument", () => {
+  interface Item {
+    id: number;
+    name: string;
+  }
+  const item: Item = deepFreeze({ id: 0, name: "first" });
+  const items: Item[] = deepFreeze([item]);
+  const map: Map<string, number> = deepFreeze(new Map<string, number>());
+  const set: Set<string> = deepFreezeDefault(new Set<string>());
+  // @ts-expect-error -- the return type is the argument type
+  const notANumber: number = deepFreeze({ count: 2 });
+  assert.ok(item && items && map && set && notANumber);
 });

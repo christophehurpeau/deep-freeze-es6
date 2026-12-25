@@ -1,8 +1,3 @@
 import pobConfig from "@pob/eslint-config";
 
-export default [
-  {
-    ignores: ["typings-tests/**"],
-  },
-  ...pobConfig.configs.node,
-];
+export default [...pobConfig.configs.node];

@@ -27,8 +27,15 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build
+        run: pnpm run build
+
       - name: Format
         run: pnpm run format:check
+        if: startsWith(matrix.node-version, '24.')
+
+      - name: Typescript
+        run: pnpm run tsc
         if: startsWith(matrix.node-version, '24.')
 
       - name: Oxlint

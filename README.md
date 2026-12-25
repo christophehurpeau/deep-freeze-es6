@@ -27,3 +27,9 @@ const obj = deepFreeze({
 });
 obj.map.clear(); // Error: map is read-only
 ```
+
+CommonJS:
+
+```js
+const { deepFreeze } = require("deep-freeze-es6");
+```

@@ -1,9 +1,9 @@
 /* oxlint-disable no-multi-assign */
 
-export function deepFreeze(obj) {
-  function nullishSafeDeepFreeze(obj) {
-    if (obj !== null && obj !== undefined) {
-      deepFreeze(obj);
+export function deepFreeze<T>(obj: T): T {
+  function nullishSafeDeepFreeze(value: unknown): void {
+    if (value !== null && value !== undefined) {
+      deepFreeze(value);
     }
   }
 
@@ -42,7 +42,7 @@ export function deepFreeze(obj) {
   Object.freeze(obj);
 
   Object.getOwnPropertyNames(obj).forEach((name) => {
-    const prop = obj[name];
+    const prop: unknown = (obj as Record<string, unknown>)[name];
     const type = typeof prop;
 
     // Freeze prop if it is an object or function and also not already frozen
