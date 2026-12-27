@@ -7,6 +7,7 @@ minimumReleaseAgeExclude:
   - pob-dependencies
   - check-package-dependencies
   - pnpm-dedup
+  - pm-dedup-core
   - rollup-config-external-dependencies
   - nightingale
   - nightingale-levels
