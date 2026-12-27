@@ -46,6 +46,10 @@ jobs:
         run: pnpm run lint:eslint
         if: startsWith(matrix.node-version, '26.')
 
+      - name: Dedupe
+        run: pnpm run dedupe:check
+        if: startsWith(matrix.node-version, '26.')
+
       - name: Check nothing was forgotten before commit
         if: startsWith(matrix.node-version, '26.')
         run: pnpm exec repository-check-dirty
