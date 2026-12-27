@@ -68,6 +68,28 @@
       }
     },
     {
+      "label": "dedupe:check",
+      "problemMatcher": [],
+      "type": "npm",
+      "script": "dedupe:check",
+      "presentation": {
+        "panel": "dedicated",
+        "clear": true,
+        "isBackground": false
+      }
+    },
+    {
+      "label": "dedupe:fix",
+      "problemMatcher": [],
+      "type": "npm",
+      "script": "dedupe:fix",
+      "presentation": {
+        "panel": "dedicated",
+        "clear": true,
+        "isBackground": false
+      }
+    },
+    {
       "label": "format",
       "problemMatcher": [],
       "type": "npm",

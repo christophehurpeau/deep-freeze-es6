@@ -43,6 +43,8 @@
     "build:definitions": "tsrs -p tsconfig.json",
     "clean": "pnpm run clean:build",
     "clean:build": "pob-esbuild-clean-out dist",
+    "dedupe:check": "pnpm-dedupe --check",
+    "dedupe:fix": "pnpm install && pnpm-dedupe",
     "format": "oxfmt",
     "format:check": "oxfmt --check .",
     "lint": "pnpm run format && pnpm run lint:oxlint && tsrs && pnpm run lint:eslint",
@@ -57,11 +59,13 @@
     "watch": "pnpm run clean:build && rollup --config rollup.config.mjs --watch"
   },
   "devDependencies": {
-    "@pob/eslint-config": "69.1.0",
+    "@pob/eslint-config": "69.2.0",
     "@pob/rollup-esbuild": "13.0.0",
-    "@pob/root": "30.2.0",
+    "@pob/root": "31.1.0",
+    "@reviewtools/cli": "0.2.1",
     "@types/node": "24.19.5",
     "eslint": "10.17.0",
+    "pnpm-dedup": "3.1.1",
     "tsrs": "7.1.0",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
