@@ -65,7 +65,7 @@
     "@reviewtools/cli": "0.3.0",
     "@types/node": "24.19.5",
     "eslint": "10.17.0",
-    "pnpm-dedup": "3.1.1",
+    "pnpm-dedup": "4.0.0",
     "tsrs": "7.1.0",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
