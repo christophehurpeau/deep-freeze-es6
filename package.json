@@ -61,7 +61,7 @@
   "devDependencies": {
     "@pob/eslint-config": "69.2.0",
     "@pob/rollup-esbuild": "13.0.0",
-    "@pob/root": "31.1.0",
+    "@pob/root": "31.2.0",
     "@reviewtools/cli": "0.3.0",
     "@types/node": "24.19.5",
     "eslint": "10.17.0",
