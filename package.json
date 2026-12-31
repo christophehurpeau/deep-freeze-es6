@@ -59,10 +59,10 @@
     "watch": "pnpm run clean:build && rollup --config rollup.config.mjs --watch"
   },
   "devDependencies": {
-    "@pob/eslint-config": "69.2.0",
-    "@pob/rollup-esbuild": "13.0.0",
-    "@pob/root": "31.3.0",
-    "@reviewtools/cli": "0.3.0",
+    "@pob/eslint-config": "69.3.0",
+    "@pob/rollup-esbuild": "13.1.0",
+    "@pob/root": "31.4.0",
+    "@reviewtools/cli": "0.4.0",
     "@types/node": "24.19.5",
     "eslint": "10.17.0",
     "pnpm-dedup": "4.0.0",
