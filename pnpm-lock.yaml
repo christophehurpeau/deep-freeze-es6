@@ -18,8 +18,8 @@ importers:
         specifier: 31.4.0
         version: 31.4.0
       '@reviewtools/cli':
-        specifier: 0.4.1
-        version: 0.4.1(@typescript/typescript6@6.0.2)
+        specifier: 0.5.1
+        version: 0.5.1(@typescript/typescript6@6.0.2)
       '@types/node':
         specifier: 24.19.5
         version: 24.19.5
@@ -637,8 +637,8 @@ packages:
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
-  '@reviewtools/cli@0.4.1':
-    resolution: {integrity: sha512-ZZHifgk2tngF0rFRnHHlSRfitlWKqWf5X07mvTxsoloUK3Fmc4glIXqhMdZOXowPrPSGL187Gv+JVogYgW7FeQ==}
+  '@reviewtools/cli@0.5.1':
+    resolution: {integrity: sha512-qKTvHz079YrZ+MYtB73FzCDrU5hib0SvHsj1gHCn2HYEr0lElHxwXqjRiDyCBF9fYxle6G7ODea+U58qyNbeQA==}
     engines: {node: '>=24.6.0'}
     hasBin: true
     peerDependencies:
@@ -647,8 +647,8 @@ packages:
       typescript:
         optional: true
 
-  '@reviewtools/shared@0.4.0':
-    resolution: {integrity: sha512-C8G+t3ndhz0WaG9BvUdIHEgmZ25kGcxysv8trZ+0zm4xri6MQjvnIkEwhdSWQ9202gD51yPgu1/TX9KHT2kxKA==}
+  '@reviewtools/shared@0.5.1':
+    resolution: {integrity: sha512-yobi9G2amUN5ZQkYigHtK912MdbEgdbqXIiT0PBguztv+pq2KcltvHrH/fB1orFrDYrJWT7vmK6rYdny2HCWJA==}
     engines: {node: '>=24.6.0'}
 
   '@rollup/plugin-node-resolve@16.1.0':
@@ -2225,14 +2225,14 @@ snapshots:
       nightingale: 19.0.1
       semver: 7.8.6
 
-  '@reviewtools/cli@0.4.1(@typescript/typescript6@6.0.2)':
+  '@reviewtools/cli@0.5.1(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@reviewtools/shared': 0.4.0
+      '@reviewtools/shared': 0.5.1
       playwright: 1.66.1
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@reviewtools/shared@0.4.0': {}
+  '@reviewtools/shared@0.5.1': {}
 
   '@rollup/plugin-node-resolve@16.1.0(rollup@5.2.1)':
     dependencies:
